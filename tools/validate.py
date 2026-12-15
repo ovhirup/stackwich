@@ -34,6 +34,7 @@ A = "plugins/stackwich/skills/stackwich/assets"
 PLUGIN = "plugins/stackwich/.claude-plugin/plugin.json"
 MARKET = ".claude-plugin/marketplace.json"
 LAYERS = ("Prompt", "Context", "Harness", "Loop", "Graph")
+BUDGET = 735  # words in the policy block, which is read on every turn
 
 
 class Failed(Exception):
@@ -244,10 +245,30 @@ def hero_image(root: pathlib.Path) -> str:
     return "docs OK"
 
 
+def policy_words(lines: list[str]) -> int:
+    """Whitespace-separated tokens with at least one printable ASCII character.
+
+    This is what GNU `wc -w` counted under the C locale, so the budget keeps its numbers, but it is
+    computed here because `wc` is not stable across runners: a UTF-8 locale, and the newer `wc` on
+    Ubuntu 26.04 even with LC_ALL=C, count a lone em dash as a word (741 against 734).
+    """
+    return sum(1 for token in "\n".join(lines).split() if re.search(r"[!-~]", token))
+
+
+def word_budget(root: pathlib.Path) -> str:
+    block = _block(_lines(root, S), "<!-- stackwich:v1 -->", "<!-- /stackwich:v1 -->")
+    _require(bool(block), "no policy block found to measure")
+    n = policy_words(block)
+    _require(n <= BUDGET, f"policy block is {n} words, over its {BUDGET}-word budget — it is read on every "
+             "turn, so cut before adding")
+    return f"policy block: {n} of {BUDGET} words OK"
+
+
 CHECKS = (
     (manifests, None), (plugin_shape, None), (skill_structure, None),
     (frontmatter, "frontmatter OK"), (revisions, "revisions OK"),
     (agent_assets, None), (grok_port, None), (codex_port, None), (hero_image, None),
+    (word_budget, None),
 )
 
 
