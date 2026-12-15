@@ -40,6 +40,35 @@ class Validate(unittest.TestCase):
         for done in ("manifests OK", "plugin shape OK", "SKILL.md OK", "frontmatter OK", "revisions OK",
                      "assets OK", "grok port OK", "codex port OK", "docs OK"):
             self.assertIn(done, lines)
+        self.assertRegex("\n".join(lines), r"(?m)^policy block: \d+ of 735 words OK$")
+
+    def budget_line(self):
+        ok, lines = run(self.root)
+        return next(line for line in lines if line.startswith(("policy block", "::error::policy block")))
+
+    def words(self):
+        return int(re.search(r"policy block(?: is|:) (\d+)", self.budget_line()).group(1))
+
+    def test_policy_block_over_budget_fails(self):
+        before = self.words()
+        self.edit(SKILL, "### Prompt\n", "### Prompt\n" + "padding " * (736 - before) + "\n")
+        self.assertIn(f"policy block is 736 words, over its 735-word budget", self.errors())
+
+    def test_lone_em_dash_is_not_a_word(self):
+        """A UTF-8 wc counted a lone em dash as a word (741 vs 734); the budget must not."""
+        before = self.words()
+        self.edit(SKILL, "### Prompt\n", "### Prompt\n" + "— " * 10 + "\n")
+        self.assertEqual(self.words(), before)
+
+    def test_count_does_not_depend_on_locale(self):
+        """CI's runner changed wc and locale behaviour; the count must not move with them."""
+        seen = set()
+        for locale in ("C", "C.UTF-8", "POSIX"):
+            out = subprocess.run([sys.executable, str(Path(__file__).with_name("validate.py")), "--root", str(self.root)],
+                                 capture_output=True, text=True, check=False,
+                                 env={"PATH": "/usr/bin:/bin", "LC_ALL": locale, "PYTHONDONTWRITEBYTECODE": "1"})
+            seen.add(next(line for line in out.stdout.splitlines() if "policy block" in line))
+        self.assertEqual(len(seen), 1, seen)
 
     def test_marker_only_in_prose_fails(self):
         """CONTRIBUTING rule 4: the prose mention of the marker must not satisfy the check."""
