@@ -21,6 +21,10 @@ Grok moves to `stackwich-grok-rev 7`.
   now treats an agent carrying the Stackwich Codex credit as an earlier install and offers an
   in-place refresh that keeps its `name` and model settings; step 5 checks it. Codex users pick it
   up by copying `codex/` again. (#51)
+- The policy word-budget check moved from an inline `wc -w` step in CI into `tools/validate.py`.
+  GitHub's runner moved to Ubuntu 26.04, whose `wc` counts a lone em dash as a word even with
+  `LC_ALL=C`, so CI measured 741 words where the budget's own count is 734. The count is now
+  computed in Python, the same on every machine and locale, and tests guard it. (#56)
 
 ## 3.6.1 — confirm agents without `/agents`
 
