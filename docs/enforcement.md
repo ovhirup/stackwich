@@ -24,6 +24,7 @@ Three kinds of claim:
 | Plan → execute → verify → review for risky changes | Instructed | The main session decides when a change is risky and whether to run the sandwich. |
 | Verdict lines (`GATE: PASS`, `APPROVE`, `REVISE:`) | Instructed | They are fixed strings so routing does not depend on reading prose, but the main session does the routing. |
 | Failure ladder: retry, then `advisor` re-plans, then stop at the third failure | Instructed | No counter exists outside the conversation. |
+| A re-plan after a second failure adds a test or lint rule for that mistake | Instructed | `advisor` is told to; nothing checks that it did. The test it adds is mechanical once it is in the suite. |
 | Read-heavy scans go to a fork, not `executor` | Instructed | The main session chooses where to send a scan. |
 | Research retries thin results at most twice, then reports `Sources:`, `NOT FOUND:`, `UNCHECKED:` | Instructed | Nothing counts the rounds or checks that the listed sources were searched. `advisor` is told to plan on unconfirmed items only as open questions. |
 | Nothing "done" until verified | Instructed | The policy requires reporting the command and its output. No tool checks that a claim matches a run. |

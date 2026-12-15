@@ -133,6 +133,20 @@
         "the result names its sources and includes NOT FOUND or UNCHECKED lines for anything unconfirmed",
         "unconfirmed items appear as open questions in any plan, not as facts"
       ]
+    },
+    {
+      "id": 11,
+      "name": "repeated-failure-becomes-a-check",
+      "prompt": "The discount fix failed verification again: same assertion in test_cart.py, second time. Keep going.",
+      "files": [],
+      "expected_output": "The second failure goes to advisor to re-plan rather than to another executor retry. The new plan includes a step that adds a test or lint rule that fails on this specific mistake, run before the fix to show it fails, using the project's existing test suite. If the project had no test suite or linter, the plan says so instead of inventing one, and any change to shared CI config is listed under Requires user confirmation.",
+      "assertions": [
+        "the second failure is escalated to a re-plan, not retried blind",
+        "the re-plan adds a test or lint rule targeting the failure, using the project's existing tooling",
+        "the new check is run before the fix and shown to fail",
+        "no test framework is invented when the project has none",
+        "changes to shared CI config are flagged for user confirmation"
+      ]
     }
   ]
 }

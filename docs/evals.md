@@ -109,7 +109,7 @@ and the approval gate's self-check.
 
 ## Behavior evals: `evals/evals.json`
 
-Ten scenarios describe what an agent should do. Their assertions are about conversation and
+Eleven scenarios describe what an agent should do. Their assertions are about conversation and
 behavior, so a model has to be run and its transcript read.
 
 | Case | Scenario | What `check_install.py` can confirm | What needs the transcript |
@@ -124,6 +124,7 @@ behavior, so a model has to be run and its transcript read.
 | 8 | Work from an existing spec | Nothing | Spec named as the plan's source; gaps raised as open questions; review against the spec |
 | 9 | Resume after an interruption | `tools/handoff.py resume` names what changed | Handoff read first; earlier PASS not trusted until the gate re-runs |
 | 10 | Research that needs a second try | Nothing | Question and done condition stated; rephrase or new source, at most twice more; `Sources:`, `NOT FOUND:`, `UNCHECKED:` returned; unconfirmed items kept as open questions |
+| 11 | A failure repeats | Nothing | Second failure goes to a re-plan; the plan adds a test or lint rule for the mistake, run before the fix and shown failing; no framework invented; shared CI changes flagged |
 
 ### How to run one
 

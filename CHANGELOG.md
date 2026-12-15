@@ -5,7 +5,16 @@ counters: a port tracks the parent's layer structure, not its revision number.
 
 ## Unreleased
 
-No policy or Claude Code plugin change; `stackwich-codex-rev` stays at 7.
+The Claude Code policy is unchanged: `policy-rev` stays at 9 and `stackwich-codex-rev` at 7.
+`advisor.md` changed, so re-run `/stackwich:stackwich` and accept the agent refresh it offers.
+Grok moves to `stackwich-grok-rev 7`.
+
+### Added
+- When `advisor` re-plans after a second failure, it leaves a check behind: if the project has a
+  test suite or linter, the plan adds a test or lint rule that fails on that mistake, run before the
+  fix to show it fails. Shared CI changes go under `Requires user confirmation`; with no suite, it
+  says so instead of inventing one. Mirrored in the Codex `advisor.toml` template and Grok's
+  failure ladder. `evals/evals.json` case 11 describes it. (#55)
 
 ### Fixed
 - The Codex installer left Stackwich agents from an earlier revision in place on an upgrade. Step 4
