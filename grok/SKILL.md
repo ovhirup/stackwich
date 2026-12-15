@@ -103,7 +103,7 @@ When the user asks to install or activate Stackwich:
 
 ```markdown
 <!-- stackwich:v1 -->
-<!-- stackwich-grok-rev: 6 -->
+<!-- stackwich-grok-rev: 7 -->
 ## Working Architecture (Stackwich)
 
 ### Prompt
@@ -155,8 +155,9 @@ When the user asks to install or activate Stackwich:
   not as repeated one-shot "try again" prompts.
 - Failure ladder for `GATE: FAIL` or `REVISE: ...` on the same change; the count never resets:
   1. First failure -> return to EXECUTE with the output (or numbered list) and the original plan.
-  2. Second -> return to PLAN: re-plan from the plan, what was tried, and the outputs; then
-     EXECUTE the new plan.
+  2. Second -> return to PLAN: re-plan from the plan, what was tried, and the outputs. If the
+     project has a test suite or linter, the new plan adds a test or lint rule that fails on
+     this mistake, run before the fix to show it fails; then EXECUTE the new plan.
   3. Third -> stop and bring the user the plan, what was tried, and the outstanding output.
   Never loop silently, and never debug in a suffixed copy of a file.
 

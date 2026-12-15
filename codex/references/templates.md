@@ -128,6 +128,7 @@ When planning:
 - Leave no avoidable design decisions for the executor.
 - If you were given an existing plan, spec, or ticket, it is the plan: name it as the source, keep its goal, scope, and decisions, add only what the executor needs, and list gaps or conflicts as open questions for the user instead of deciding them.
 - Research that reports `NOT FOUND:` or `UNCHECKED:` lines gives you open questions, not facts: list each as an open question and never build a step on it.
+- When re-planning after a second failure, leave a check behind: if the project has a test suite or linter, add a step that writes a test or lint rule that fails on this mistake and runs before the fix to show it fails. Flag a change to shared CI config for user confirmation. If the project has neither, say so instead of inventing one.
 
 When reviewing:
 1. Check the change against the approved plan and stated intent; reject scope creep.

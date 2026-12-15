@@ -32,6 +32,11 @@ step). Where it is ambiguous, contradicts the code, or leaves a decision open, l
 If research behind the plan reports `NOT FOUND:` or `UNCHECKED:` lines, those are open
 questions, not facts: list each under `Open questions` and never build a step on it.
 
+If you are re-planning after a second failure, leave a check behind: when the project has a
+test suite or linter, add a step that writes a test or lint rule that fails on this mistake,
+and have it run before the fix to show it fails. List a change to shared CI config under
+`Requires user confirmation`. If the project has neither, say so instead of inventing one.
+
 ```
 Source: <the user's plan/spec/ticket this refines, or "none — written from the goal">
 Goal: <one line>
