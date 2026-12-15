@@ -3,7 +3,7 @@
 Headings are `## <repo version> — <what moved>`. Ports are named in the body with their own rev
 counters: a port tracks the parent's layer structure, not its revision number.
 
-## Unreleased
+## 3.7.0 — a repeated failure leaves a regression check behind
 
 The Claude Code policy is unchanged: `policy-rev` stays at 9 and `stackwich-codex-rev` at 7.
 `advisor.md` changed, so re-run `/stackwich:stackwich` and accept the agent refresh it offers.
